@@ -331,7 +331,8 @@ async function cloudLogin(){
  const p=new firebase.auth.GoogleAuthProvider();
  try{await CL.auth.signInWithPopup(p)}catch(e){
   const c=e&&e.code;
-  if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'){try{await CL.auth.signInWithRedirect(p)}catch(_){toast('تعذّر تسجيل الدخول',1)}}
+  if(c==='auth/popup-blocked'){toast('المتصفح حجب نافذة تسجيل الدخول. اسمح بالنوافذ المنبثقة لهذا الموقع ثم أعد المحاولة',1)}
+  else if(c==='auth/operation-not-supported-in-this-environment'){toast('افتح التطبيق في متصفح Chrome أو Safari العادي لتسجيل الدخول',1)}
   else if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request')toast('تعذّر تسجيل الدخول: '+(c||'خطأ'),1)
  }
 }
